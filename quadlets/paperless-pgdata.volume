@@ -1,0 +1,3 @@
+[Volume]
+# the volume moved over from Docker keeps its old name
+VolumeName=paperless_pgdata
