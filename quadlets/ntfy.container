@@ -1,0 +1,28 @@
+[Unit]
+Description=ntfy notifications
+
+[Container]
+Image=docker.io/binwiederhier/ntfy:latest
+ContainerName=ntfy
+Exec=serve
+PublishPort=8080:80
+PublishPort=8443:443
+Environment=TZ=America/New_York
+Environment=NTFY_BASE_URL=https://10.37.0.65:8443
+Environment=NTFY_LISTEN_HTTPS=:443
+Environment=NTFY_CERT_FILE=/ssl/homelab.crt
+Environment=NTFY_KEY_FILE=/ssl/homelab.key
+Environment=NTFY_CACHE_FILE=/var/cache/ntfy/cache.db
+Environment=NTFY_CACHE_DURATION=8760h
+Volume=ntfy_cache:/var/cache/ntfy
+Volume=/opt/certs:/ssl:ro
+HealthCmd=wget -q --tries=1 http://localhost:80/v1/health -O - || exit 1
+HealthInterval=60s
+Notify=healthy
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
