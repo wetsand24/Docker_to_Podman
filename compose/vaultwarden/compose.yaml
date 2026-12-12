@@ -1,0 +1,16 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      DOMAIN: https://10.37.0.65:8081
+      SIGNUPS_ALLOWED: "true"
+      ROCKET_TLS: '{certs="/ssl/homelab.crt",key="/ssl/homelab.key"}'
+    volumes:
+      - data:/data
+      - /opt/certs:/ssl:ro
+volumes:
+  data:
