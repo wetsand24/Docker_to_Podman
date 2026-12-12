@@ -1,0 +1,26 @@
+[Unit]
+Description=Paperless-ngx
+Requires=paperless-db.service paperless-broker.service
+After=paperless-db.service paperless-broker.service
+
+[Container]
+ContainerName=paperless-webserver
+Image=ghcr.io/paperless-ngx/paperless-ngx:latest
+Network=paperless.network
+PublishPort=8010:8000
+Volume=/srv/paperless/data:/usr/src/paperless/data
+Volume=/srv/paperless/media:/usr/src/paperless/media
+Volume=/srv/paperless/export:/usr/src/paperless/export
+Volume=/srv/paperless/consume:/usr/src/paperless/consume
+EnvironmentFile=/opt/stacks/paperless/docker-compose.env
+Environment=PAPERLESS_REDIS=redis://broker:6379
+Environment=PAPERLESS_DBHOST=db
+AutoUpdate=registry
+
+[Service]
+Restart=always
+# first start after a reboot runs migrations
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
