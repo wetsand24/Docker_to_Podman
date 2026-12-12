@@ -1,0 +1,19 @@
+[Unit]
+Description=Vaultwarden passwords
+
+[Container]
+ContainerName=vaultwarden
+Image=docker.io/vaultwarden/server:latest
+PublishPort=8081:80
+Environment=DOMAIN=https://10.37.0.65:8081
+Environment=SIGNUPS_ALLOWED=true
+Environment=ROCKET_TLS={certs="/ssl/homelab.crt",key="/ssl/homelab.key"}
+Volume=vaultwarden_data:/data
+Volume=/opt/certs:/ssl:ro
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
