@@ -1,0 +1,15 @@
+[Unit]
+Description=Paperless broker (Valkey)
+
+[Container]
+ContainerName=paperless-broker
+Image=docker.io/valkey/valkey:9-alpine
+Network=paperless.network
+NetworkAlias=broker
+Volume=paperless_redisdata:/data
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
