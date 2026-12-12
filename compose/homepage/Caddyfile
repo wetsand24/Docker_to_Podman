@@ -1,0 +1,15 @@
+{
+	auto_https disable_redirects
+	default_sni 10.37.0.65
+}
+http://10.37.0.65 {
+	redir https://{host}{uri}
+}
+https://10.37.0.65 {
+	tls /ssl/homelab.crt /ssl/homelab.key
+	log {
+		output stdout
+		format console
+	}
+	reverse_proxy homepage:3000
+}
