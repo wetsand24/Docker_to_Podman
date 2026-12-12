@@ -1,0 +1,25 @@
+- Apps:
+    - Uptime Kuma:
+        icon: uptime-kuma.png
+        href: http://10.37.0.65:3001
+        description: Monitors
+        server: my-docker
+        container: uptime-kuma
+    - ntfy:
+        icon: ntfy.png
+        href: https://10.37.0.65:8443
+        description: Notifications
+        server: my-docker
+        container: ntfy
+    - Vaultwarden:
+        icon: vaultwarden.png
+        href: https://10.37.0.65:8081
+        description: Passwords
+        server: my-docker
+        container: vaultwarden
+    - Paperless-ngx:
+        icon: paperless-ngx.png
+        href: http://10.37.0.65:8010
+        description: Documents
+        server: my-docker
+        container: paperless-webserver-1
