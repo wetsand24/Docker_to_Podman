@@ -1,0 +1,19 @@
+[Unit]
+Description=Uptime Kuma monitors
+
+[Container]
+ContainerName=uptime-kuma
+Image=docker.io/louislam/uptime-kuma:2
+# host network: rootless containers on a bridge cannot reach the server's own IP (10.37.0.65)
+Network=host
+# ping needs NET_RAW (Docker gives it by default, Podman does not)
+AddCapability=NET_RAW
+Volume=/opt/stacks/uptime-kuma/data:/app/data
+Environment=TZ=America/New_York
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
