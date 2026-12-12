@@ -1,0 +1,8 @@
+title: Home Lab
+theme: dark
+color: slate
+headerStyle: clean
+layout:
+  Apps:
+    style: row
+    columns: 3
