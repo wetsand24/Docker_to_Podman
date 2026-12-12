@@ -1,0 +1,18 @@
+[Unit]
+Description=Homepage dashboard
+
+[Container]
+ContainerName=homepage
+Image=ghcr.io/gethomepage/homepage:latest
+Network=homepage.network
+Environment=HOMEPAGE_ALLOWED_HOSTS=10.37.0.65
+Volume=/opt/stacks/homepage/config:/app/config
+# Podman's own socket in place of Docker's, so the status badges keep working
+Volume=%t/podman/podman.sock:/var/run/docker.sock:ro
+AutoUpdate=registry
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
