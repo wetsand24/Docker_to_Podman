@@ -1,0 +1,22 @@
+[Unit]
+Description=Paperless database (PostgreSQL)
+
+[Container]
+ContainerName=paperless-db
+Image=docker.io/library/postgres:18
+Network=paperless.network
+NetworkAlias=db
+Volume=paperless-pgdata.volume:/var/lib/postgresql
+Environment=POSTGRES_DB=paperless
+Environment=POSTGRES_USER=paperless
+Environment=POSTGRES_PASSWORD=paperless
+HealthCmd=pg_isready -U paperless
+HealthInterval=10s
+# the unit counts as started only when the health check passes
+Notify=healthy
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
